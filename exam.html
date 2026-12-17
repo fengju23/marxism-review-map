@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考试专题 · 马原复习</title>
+<style>
+:root{color-scheme:light;--green:#245c49;--ink:#1b2922;--soft:#edf3ed;--outline:#d6dfd7;--mute:#55675c;--paper:#fafbf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[role=button]:focus-visible{outline:3px solid #ae7028;outline-offset:3px}button{border:0;background:none}
+.top,main{width:min(1520px,100%);margin:auto;padding:0 clamp(18px,4vw,68px)}.top{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--outline);font-weight:650}.brand{display:flex;align-items:center;gap:10px}.brand svg{color:var(--green)}.edition{color:var(--mute);font-weight:450;font-size:.94rem}
+.sections{display:flex;align-items:center;gap:clamp(11px,2.5vw,32px);height:100%}
+.sections a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;position:relative;height:100%;white-space:nowrap;font-size:1rem}
+.sections a:hover,.sections a[aria-current]{color:var(--green)}
+.sections a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--green);border-radius:4px 4px 0 0}
+.sections a:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae7028;outline-offset:3px}
+@media(max-width:600px){.sections a{font-size:.9rem}.brand{font-size:.94rem;gap:6px}.brand svg{width:21px}}
+@media(max-width:350px){.brand svg{display:none}}
+
+[hidden]{display:none!important}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+main{max-width:1370px;padding-bottom:80px}h1,h2,h3,p,ol{margin:0}h1{font:700 clamp(2rem,3.4vw,3rem)/1.25 "Noto Serif CJK SC","Songti SC",SimSun,serif;letter-spacing:.035em}
+h2{font-size:1.22rem;line-height:1.5}h3{font-size:1.06rem}p,li,summary,button,a{overflow-wrap:anywhere}
+.mast,.bar,.tools,.actions,.pager,.line,.tabs,.paperhead,.output,.answers,.pickers label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mast,.bar,.pager,.paperhead,.answers,.pickers label{justify-content:space-between}
+.mast{margin:32px 0 27px;gap:20px}.tabs{gap:5px;flex-wrap:nowrap;background:#e8eee8;padding:5px;border-radius:12px}
+.tabs a{padding:9px 18px;border-radius:9px;font-weight:600;font-size:.98rem;color:var(--mute);white-space:nowrap;text-decoration:none;text-align:center}
+.tabs a:hover{color:var(--green)}.tabs [aria-current]{background:white;color:var(--green);box-shadow:0 1px 4px #12271912}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(287px,26vw,335px);gap:22px;align-items:start}
+.card{min-width:0;background:#fff;border-radius:16px;border:1px solid var(--outline);padding:clamp(20px,2.6vw,36px)}
+.grid>aside{position:sticky;top:18px;padding:22px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin}
+.paperhead{margin:0 0 20px;gap:14px}.paperhead select{font-weight:650;font-size:1.05rem;color:var(--green);padding:11px 14px}.paperhead a,.muted,.source{color:var(--mute);font-size:.93rem}
+.paperhead a{padding:4px 0}.paperhead a:hover{color:var(--green)}.paperhead .tools{gap:18px}
+button,select,textarea{font:inherit}select,textarea{background:#fff;border:1px solid #c5d4c7;color:var(--ink);border-radius:9px;max-width:100%;padding:8px 12px}
+select{cursor:pointer}textarea{padding:14px;min-height:9rem;resize:vertical;display:block;width:100%;line-height:1.8}
+select:focus-visible,textarea:focus-visible{outline:3px solid #ae7028;outline-offset:1px}
+.btn,.linkbtn{display:inline-flex;justify-content:center;align-items:center;border-radius:9px;padding:9px 16px;min-height:43px;font-weight:600;color:var(--green);border:1px solid #c5d4c7;line-height:1.45;font-size:.96rem}
+.btn:hover,.linkbtn:hover{background:var(--soft);text-decoration:none}.plain{border-color:transparent;padding:8px 10px}
+.primary{color:white;background:var(--green);border-color:var(--green)}.primary:hover{background:#174536;color:white}
+button:disabled,button:disabled:hover{cursor:default;opacity:.45}
+.tag{display:inline-flex;align-items:center;background:var(--soft);border-radius:6px;color:var(--green);padding:4px 10px;font-weight:650;font-size:.92rem}
+.small{font-size:.92rem}.amount{font-variant-numeric:tabular-nums;color:var(--mute)}
+.prompt{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.85;font-weight:600;white-space:pre-wrap;margin:22px 0;word-break:normal}
+.reading{font-size:1.03rem;font-weight:400;line-height:1.92}.choices{display:grid;gap:11px}
+.option{display:flex;text-align:left;gap:14px;padding:15px 18px;border-radius:11px;border:1px solid #d4ded6;align-items:baseline;line-height:1.65}
+.option i{flex:none;display:inline-grid;place-items:center;line-height:1;border-radius:50%;height:29px;width:29px;align-self:flex-start;border:1px solid #bacabf;font:600 .95rem/1 system-ui;color:var(--green);font-style:normal}
+.multi i{border-radius:7px}.option span{align-self:center}.option:disabled{opacity:1!important}
+.option:not(:disabled):hover{background:#f6faf6;border-color:#749883}
+.option[aria-pressed=true]{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 1px var(--green)}
+.option[aria-pressed=true] i,.correct i{background:var(--green);color:white;border-color:var(--green)}
+.option.correct{border-color:#508364;background:#f1f8ef}.option.incorrect{background:#fff3f0;border-color:#ad5444;box-shadow:none}
+.option.incorrect i{background:#a24232;color:white;border-color:#a24232}.option b{margin-left:auto;color:var(--green);align-self:center;font-size:1.13rem}
+.incorrect b,.bad{color:#9b3c30}.good{color:var(--green)}.actions{margin:22px 0 0}
+.pager{border-top:1px solid #e1e8e0;margin-top:25px;padding-top:20px;gap:8px}.pager .btn{font-size:.94rem}
+.response{border-radius:11px;padding:18px 20px;background:#f3f7f1;margin-top:19px;line-height:1.85;overflow-wrap:anywhere}
+.response h3{color:var(--green);margin-bottom:4px}.output{gap:8px 22px}.reference{white-space:pre-wrap;line-height:1.95}
+.remark,#storage{color:#744610;background:#fff6e5;line-height:1.75;border-radius:9px;padding:12px 15px;margin:14px 0;font-size:.95rem}
+.study{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.study a{display:flex;align-items:baseline;gap:8px;font-size:.91rem;border-radius:7px;background:#fff;padding:5px 10px;border:1px solid #d4dfd6}
+.stars{white-space:nowrap;color:#99600d;font-size:.82rem;font-family:system-ui,"Segoe UI Symbol",sans-serif}
+progress{display:block;width:100%;height:7px;border:0;border-radius:7px;background:#e4ebe5;color:var(--green);margin:14px 0 0;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#e4ebe5;border-radius:7px}progress::-webkit-progress-value{background:var(--green);border-radius:7px}
+summary{cursor:pointer;color:var(--green);font-size:.96rem;font-weight:600}.navgroup{padding-top:17px}.navgroup h3{font-size:.93rem;color:var(--mute);margin-bottom:7px;font-weight:500}
+.numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.numbers button{border:1px solid #d9e2da;background:#fff;border-radius:7px;font-size:.95rem;line-height:2.25;font-variant-numeric:tabular-nums;padding:0}
+.numbers .done{color:#1f5b41;background:#e5f2e8;border-color:#d5e8d7}.numbers .miss{background:#ffede8;color:#962f24;border-color:#f4d9ce}.numbers .seen{background:#fbf2dd;color:#73440c;border-color:#f1ddb0}
+.numbers button:hover,.numbers [aria-current]{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green);font-weight:700}
+.sidefoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;border-top:1px solid #e0e8e0;padding-top:15px}
+.sidefoot .btn{flex:1;padding:8px;min-width:94px}.sheet{margin-top:16px}.sheet>summary{display:none}
+.guides{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.method h3{margin:18px 0 8px;font-size:1.22rem}
+.method ol{padding-left:1.5em}.method li{margin-top:12px;line-height:1.8}.method li::marker{color:var(--green);font-weight:650}
+.method p{color:#4a5e50;line-height:1.8;margin-top:9px}.method h2{font-size:1rem;color:var(--green)}
+.method .bar a{font-size:.94rem}.method details,.sources{padding-top:16px;margin-top:18px;border-top:1px solid #e0e7e0}
+.method details p{color:var(--ink)}.sources div{margin-top:12px}
+.setup{max-width:940px;margin:0 auto}.setup h2{font-size:1.4rem}
+.modegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 28px}
+.mode{display:grid;text-align:left;padding:20px 18px;gap:6px;border-radius:12px;border:1px solid var(--outline)}
+.mode:hover,.mode[aria-pressed=true]{background:#edf5ed;border-color:var(--green)}
+.mode[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}
+.mode strong{font-size:1.15rem}.pickers{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}
+.pickers label{gap:7px;font-size:.96rem}.pickers select{width:100%}.resume{padding:15px 19px;background:var(--soft);margin:0 0 20px;border-radius:12px;gap:14px}
+.setup .actions .primary{min-width:130px}.summary h2{font-size:1.55rem}.summary p{margin-top:14px}.summary .numbers{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));margin:12px 0}
+.answers{align-items:flex-start;border-top:1px solid #dde5de;padding:15px 0;gap:5px 14px;flex-wrap:nowrap}
+.answers>div{flex:1;min-width:0}.answers button{text-align:left;padding:0;color:var(--green);font-weight:650;min-width:44px}.answers button:hover{text-decoration:underline}
+.keysec{margin-top:22px;margin-bottom:10px;scroll-margin-top:8px}
+.keymarks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.keymarks button{padding:9px 7px;border-radius:7px;display:flex;gap:5px;justify-content:space-around;background:#eff5ee;color:var(--green)}
+.keymarks button:hover{background:#e0eddf}.keymarks b{font-variant-numeric:tabular-nums}
+.keywrap{max-width:1040px;margin:auto}.keywrap summary{margin-top:6px}.keywrap details p{font-size:.94rem;color:var(--mute);margin:6px 0 12px}.keywrap h2{font-size:1.36rem}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr) 251px;gap:15px}.grid>aside{padding:16px}.numbers{gap:6px}.guides{gap:14px}.mode{padding:15px 12px}}
+@media(max-width:800px){.grid,.guides{grid-template-columns:minmax(0,1fr)}.grid>aside{position:static;max-height:none;grid-row:1}.sheet>summary{display:list-item}.numbers{grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}
+.sheet{margin:10px 0 0}.sidefoot{margin-top:10px;padding-top:10px}.mast{margin:24px 0 20px}.paperhead{margin-bottom:14px}.paperhead select{font-size:1rem}.sidefoot .btn{min-height:36px;flex:0 1 auto}.grid>aside progress{height:5px;margin-top:9px}}
+@media(max-width:620px){.top{height:52px}.tabs{width:100%;gap:3px;padding:4px}.tabs a{flex:1;font-size:.91rem;padding:8px 4px}
+.mast{gap:15px}.paperhead select{width:100%;font-size:.94rem;padding:10px}.paperhead .tools{width:100%;justify-content:space-between;gap:6px}
+.modegrid{grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 22px}.pickers{grid-template-columns:1fr;gap:11px}.pickers select{width:60%;max-width:210px}
+.card{padding:17px}.btn,.linkbtn{padding:9px 12px;font-size:.93rem}.prompt{margin:16px 0;font-size:1.08rem}.reading{font-size:1rem}
+.option{padding:12px;gap:10px}.option i{width:25px;height:25px}.response{padding:14px}.pager{margin-top:19px;padding-top:15px}
+.bar,.line{gap:8px}.setup .actions .primary{min-width:auto}.grid>aside{padding:13px 16px}.keymarks{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.grid>aside h2{font-size:1.05rem}.resume{padding:12px}.guide{display:block}}
+@media(max-width:360px){main{padding:0 12px 40px}.tabs a{font-size:.85rem}.paperhead a{font-size:.87rem}.card{padding:14px}.pager .btn{padding:8px}.mode{padding:11px}}
+
+</style></head>
+<body><header class="top"><div class="brand"><svg width="25" height="25" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M3 5c4.1-.8 7 .1 10 2.2C16 5.1 18.9 4.2 23 5v15c-4-.6-7.1.2-10 2.1C10 20.2 7 19.4 3 20zM13 7.3v14.3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>马原复习</div><nav aria-label="主导航" class="sections"><a href="index.html">复习图谱</a><a href="exam.html" aria-current="page">考试专题</a></nav></header><main>
+<div class="mast"><h1>考试专题</h1>
+<nav class="tabs" aria-label="考试专题">
+<a href="#paper" id="tab-paper">历年真题</a>
+<a href="#challenge" id="tab-challenge">答题挑战</a>
+<a href="#guide" id="tab-guide">主观题技巧</a>
+</nav></div>
+<p id="storage" hidden>浏览器无法保存进度，关闭页面后本次记录会丢失。</p>
+<div id="workspace"><p>正在载入试题…</p></div>
+<section id="guide" hidden>
+<div class="guides">
+<article class="card method"><div class="bar"><h2>简答题</h2><a href="#paper/s20/48">练第 48 题 ↗</a></div>
+<h3>生产力与生产关系的辩证关系</h3>
+<p>题目问“关系”，先写清谁决定谁，再分情况写反作用，最后归纳规律。</p>
+<ol><li><b>决定作用</b>　生产力状况决定生产关系的性质，生产力的发展要求生产关系相应改变。</li><li><b>反作用</b>　生产关系适合生产力的发展要求时，推动生产力发展。反之，就会阻碍生产力发展。</li><li><b>归纳规律</b>　生产关系一定要适合生产力状况。</li></ol>
+<details><summary>怎样检查漏点？</summary><p>如果只写“相互作用”，还缺决定方向。如果只写“促进生产力发展”，还缺适用条件和阻碍作用。</p></details></article>
+<article class="card method"><div class="bar"><h2>材料分析题</h2><a href="#paper/s24/22">练第 22 题 ↗</a></div>
+<h3>为什么理论必须反映时代的声音？</h3>
+<p>先读设问，圈出“从认识论的角度”。分开回答两问，每一问都要回到材料。</p>
+<ol><li><b>提取信息</b>　材料一写新形势提出新课题，材料二写实践是理论之源。</li><li><b>对应原理</b>　新课题推动理论探索，对应实践是认识发展的动力。总结实践经验，对应实践是认识的来源。</li><li><b>回答“为什么”</b>　理论回应时代问题，才能指导新的实践，并在实践中接受检验、不断发展。</li></ol>
+<details><summary>第一问怎么答？</summary><p>第一问问“态度”。分别写坚持指导地位、立足中国实践、勇于理论创新，并说明为什么坚持理论还要发展理论。</p></details></article>
+<article class="card method"><div class="bar"><h2>论述题</h2><a href="#paper/s24/24">练第 24 题 ↗</a></div>
+<h3>人民群众与理论创新</h3>
+<p>把材料里的“力量之海”和“智慧之海”分别展开，再说明怎样把原理用于实际工作。</p>
+<ol><li><b>提出观点</b>　人民群众是历史的创造者。</li><li><b>分层论证</b>　从物质财富、精神财富和社会变革三个方面，说明人民群众为什么能创造历史。</li><li><b>联系材料</b>　群众在实践中解决问题、积累经验，为理论创新提供源泉。把经验概括为理论，再回到群众实践中检验。</li><li><b>落实方法</b>　坚持群众路线。以社区改造为例，征求居民意见、形成方案、试行，再依据反馈调整。</li></ol>
+<details><summary>怎样避免偏题？</summary><p>题干特别强调理论创新。列出人民群众的三方面作用后，还要解释实践经验怎样转化为理论智慧。</p></details></article>
+<article class="card method"><div class="bar"><h2>过程推导题</h2><a href="#paper/s21a/47">练第 47 题 ↗</a></div>
+<h3>平均利润是如何形成的？</h3>
+<p>抓住“如何形成”，按因果顺序写。每一步都要说明下一步为什么会发生。</p>
+<ol><li><b>起点</b>　各部门资本有机构成和周转速度不同，利润率存在差异。</li><li><b>竞争</b>　资本从利润率低的部门流向利润率高的部门，改变商品供求和价格。</li><li><b>趋向</b>　资本流入的部门供给增加，利润率趋于下降。流出的部门则相反。各部门利润率趋于平均。</li><li><b>结论</b>　按平均利润率取得的利润就是平均利润。</li></ol>
+<details><summary>怎样用数字检验？</summary><p>假设两部门预付资本分别为 100 和 300，剩余价值分别为 30 和 50。平均利润率为 (30 + 50) ÷ (100 + 300) = 20%。两部门的平均利润分别是 20 和 60，合计仍为 80。</p></details></article>
+</div></section>
+<noscript>请启用 JavaScript 查看试题和参考答案。</noscript>
+</main>
+
+<script src="exam-data.js"></script>
+<script>"use strict";
+const $=id=>document.getElementById(id);
+const stage=$("workspace"), narrow=matchMedia("(max-width:800px)");
+function h(tag,cl="",...xs){
+ const e=document.createElement(tag);if(cl)e.className=cl;
+ for(const x of xs)if(x!==null&&x!==undefined&&x!==false)e.append(typeof x==="number"?String(x):x);
+ return e;
+}
+function btn(name,fn,cl=""){
+ const b=h("button",cl,name);b.type="button";b.onclick=fn;return b;
+}
+function action(name,fn,cl=""){return btn(name,fn,"btn "+cl)}
+function link(title,url,cl=""){
+ const a=h("a",cl,title);a.href=url;
+ if(/^https:/.test(url)){a.target="_blank";a.rel="noopener noreferrer"}
+ return a;
+}
+function pick(label,options,value){
+ const s=h("select");s.setAttribute("aria-label",label);
+ for(const [k,v] of options)s.add(new Option(v,String(k)));s.value=String(value);return s;
+}
+const volatile=new Map();
+function save(k,v){
+ try{localStorage.setItem("hhu.exam.v1."+k,JSON.stringify(v));volatile.delete(k)}
+ catch{volatile.set(k,v);$("storage").hidden=false}
+}
+function read(k,fallback){
+ if(volatile.has(k))return volatile.get(k);
+ try{return JSON.parse(localStorage.getItem("hhu.exam.v1."+k))??fallback}catch{return fallback}
+}
+if(typeof EXAM==="undefined"){
+ stage.replaceChildren(h("p","remark","试题文件未载入，请刷新页面重试。"));throw new Error("Missing exam data");
+}
+const {topics,papers,bank,q:db}=EXAM,allBank=Object.values(bank).flatMap(x=>x.ids);
+const bankSet=new Set(allBank),keys=Object.keys(papers),letters="ABCD";
+const validPaper=k=>keys.includes(k), source=k=>k.split(":")[0];
+const disputed=new Set(["single:183","s19:23","s19:28","s20:30","s22:21","s22:22"]);
+const markNames={correct:"答对",wrong:"答错",pass:"已掌握",again:"待复习",view:"已查看",review:"待自评",debate:"有争议"};
+function grade(q,s){
+ if(q.k==="judge")return s===q.a;
+ if(q.k==="single"||q.k==="multi")return [...s].sort().join("")===q.a;
+ return null;
+}
+function shuffle(xs){
+ const out=xs.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out;
+}
+function uniqueByQuestion(ids){
+ const seen=new Set();
+ return ids.filter(id=>{const t=db[id],key=t.q.replace(/\s/g,"")+t.o.join("|")+t.a;if(seen.has(key))return false;seen.add(key);return true});
+}
+const isMiss=r=>["wrong","again"].includes(r?.status);
+const isDone=r=>["correct","wrong","pass","again","debate"].includes(r?.status);
+const success=r=>["correct","pass"].includes(r?.status);
+const isShown=r=>!!r?.status;
+function stats(s){
+ const rs=s.ids.map(id=>s.records[id]);
+ const count=v=>rs.filter(x=>x?.status===v).length;
+ return {done:rs.filter(isDone).length,right:count("correct"),bad:count("wrong"),pass:count("pass"),again:count("again"),review:count("review"),view:count("view"),debate:count("debate"),miss:s.ids.filter(id=>isMiss(s.records[id]))};
+}
+function blank(ids,title){return {ids:ids.slice(),at:0,records:{},title,finished:false}}
+function safeSession(s){
+ return s&&Array.isArray(s.ids)&&s.ids.length&&s.ids.every(id=>Object.hasOwn(db,id))&&Number.isInteger(s.at)&&s.at>=0&&s.at<s.ids.length&&s.records&&typeof s.records==="object";
+}
+let screen="",session=null,collection="",challenge=read("challenge",null);
+if(!safeSession(challenge))challenge=null;
+let wrong=read("wrong",[]);if(!Array.isArray(wrong))wrong=[];
+wrong=wrong.filter(k=>Object.hasOwn(db,k));
+let prefs=read("prefs",{mode:"mixed",size:"10",order:"random",rank:"0"});
+function stash(){
+ if(!session)return;
+ if(collection==="challenge")challenge=session;
+ save(collection,session);
+}
+function mark(id,status){
+ const rec=session.records[id];rec.status=status;
+ if(isMiss(rec)&&!wrong.includes(id))wrong.push(id);
+ if(success(rec))wrong=wrong.filter(k=>k!==id);
+ save("wrong",wrong);stash();
+}
+function unfinished(){
+ return challenge&&stats(challenge).done<challenge.ids.length&&Object.values(challenge.records).some(r=>r.status||r.sel||r.text);
+}
+function resume(){
+ challenge.finished=false;save("challenge",challenge);go("run");
+}
+function newSet(ids,title,origin="mixed"){
+ if(!ids.length)return;
+ if(origin==="mistakes"&&unfinished()&&!window.confirm("重练错题会替换进行中的挑战，已收录的错题会保留。继续吗？"))return;
+ challenge=blank(ids,title);challenge.origin=origin;
+ save("challenge",challenge);go("run");
+}
+function topPage(){window.scrollTo({top:0,behavior:"instant"})}
+function go(path){
+ const target="#"+path;if(location.hash===target)route();else location.hash=target;
+}
+function numberTag(id){
+ const q=db[id];return q.sec+" · "+q.label;
+}
+function paperNav(p,view){
+ const t=papers[p],s=pick("选择试卷",keys.map(k=>[k,papers[k].name]),p);
+ s.onchange=()=>go(view+"/"+s.value);
+ const links=h("div","tools",link(t.ref===t.src?"原卷含答案 ↗":"原卷 ↗",t.src));
+ if(t.ref&&t.ref!==t.src)links.append(link("原答案 ↗",t.ref));
+ if(!t.ref)links.append(h("span","small muted","无配套答案"));
+ links.append(view==="paper"?link("整卷答案","#answers/"+p,"linkbtn"):link("返回作答","#paper/"+p,"linkbtn"));
+ stage.append(h("div","paperhead",s,links));
+}
+function sections(ids){
+ const map=new Map();for(const id of ids){const name=db[id].sec;if(!map.has(name))map.set(name,[]);map.get(name).push(id)}return map;
+}
+function answerLabel(id){
+ if(source(id)==="s22")return "教材核对参考";
+ return bankSet.has(id)?"题库参考答案":"配套参考答案";
+}
+function refBlock(r){
+ return h("div","reference",r.a);
+}
+function paperKeys(p){
+ paperNav(p,"answers");
+ const el=h("article","card keywrap",h("h2","",p==="s22"?"教材核对参考":"配套参考答案"));
+ if(p==="s22")el.append(h("p","remark","本卷没有配套答案。以下内容依据 2023 年版教材整理，供核对。"));
+ for(const [section,ids] of sections(papers[p].ids)){
+  el.append(h("h3","keysec",section+"题"));
+  const inline=!!db[ids[0]].o.length,box=h("div",inline?"keymarks":"");el.append(box);
+  for(const id of ids){
+   const r=db[id],open=()=>go("paper/"+p+"/"+r.n);
+   const jump=btn(r.label+(r.note?"*":""),open);jump.title=r.q.slice(0,95);jump.setAttribute("aria-label",numberTag(id)+"，答案 "+(inline?r.a:"见下文")+"，回到题目");
+   if(inline){jump.append(h("b","",r.a));box.append(jump)}
+   else box.append(h("div","answers",jump,h("div","",refBlock(r),r.note?h("p","remark",r.note):null)));
+  }
+  if(inline)for(const id of ids){const r=db[id];if(r.note)el.append(h("p","remark","* "+r.label+"　"+r.note))}
+ }
+ stage.append(el);
+}
+function sourceList(){
+ const det=h("details","sources",h("summary","","题库来源 · wenxe1/HHU-CS"));
+ det.append(h("div","line",...Object.values(bank).map(v=>link("期末"+v.name+"练习 ↗",v.src))),
+ h("p","muted","选择题按原文高亮核对，简答题按文档顺序编号。原库重复题在顺序练习中保留，随机抽题按相同题干、选项与答案去重。"));
+ return det;
+}
+function setup(){
+ const panel=h("section","card setup");stage.append(panel);
+ if(challenge&&(!challenge.finished||unfinished())){
+  const n=stats(challenge);
+  panel.append(h("div","resume bar",h("strong","",challenge.title+" · "+n.done+" / "+challenge.ids.length),
+    action("继续上次挑战",resume)));
+ }
+ panel.append(h("div","bar",h("h2","","选择题型"),action("错题重练 "+wrong.length,()=>newSet(shuffle(wrong),"错题重练","mistakes"),"plain")));
+ const mistakeBtn=panel.querySelector(".plain");if(mistakeBtn)mistakeBtn.disabled=!wrong.length;
+ const modes=h("div","modegrid"),size=pick("题量",[["5","5 题"],["10","10 题"],["20","20 题"],["50","50 题"],["all","全部"]],prefs.size);
+ const order=pick("出题顺序",[["random","随机抽题"],["seq","按原题顺序"]],prefs.order);
+ const rank=pick("按关联考点筛选",[["0","全部考点"],["5","五星"],["4","四星及以上"],["3","三星及以上"]],prefs.rank);
+ const start=action("开始挑战",()=>launch(),"primary"),count=h("span","muted"),form=h("div","pickers",h("label","","题量",size),h("label","","出题顺序",order),h("label","","考点星级",rank));
+ const cards={},labels={single:"单选",multi:"多选",short:"简答",mixed:"混合"};
+ for(const [key,label] of Object.entries(labels)){
+  const b=btn("",()=>{prefs.mode=key;refresh()},"mode");
+  b.append(h("strong","",label),h("span","muted",(key==="mixed"?allBank.length:bank[key].ids.length)+" 题"));cards[key]=b;modes.append(b);
+ }
+ let pool=[],take=0;
+ function refresh(){
+  Object.entries(cards).forEach(([k,b])=>b.setAttribute("aria-pressed",String(k===prefs.mode)));
+  const base=prefs.mode==="mixed"?allBank:bank[prefs.mode].ids;
+  pool=base.filter(id=>!Number(rank.value)||db[id].t.some(i=>topics[i].rank>=Number(rank.value)));
+  if(order.value==="random")pool=uniqueByQuestion(pool);
+  take=size.value==="all"?pool.length:Math.min(Number(size.value),pool.length);
+  count.textContent="本轮 "+take+" 题 · 可选 "+pool.length+" 题";
+  start.disabled=!take;Object.assign(prefs,{size:size.value,rank:rank.value,order:order.value});save("prefs",prefs);
+ }
+ function launch(){
+  refresh();if(!take)return;
+  if(unfinished()&&!window.confirm("开始新一轮会替换未完成的挑战，已收录的错题会保留。继续吗？"))return;
+  const arr=order.value==="random"?shuffle(pool):pool;
+  newSet(arr.slice(0,take),labels[prefs.mode]+"挑战",prefs.mode);
+ }
+ size.onchange=order.onchange=rank.onchange=refresh;
+ panel.append(modes,form,h("div","actions",start,count),sourceList());refresh();
+ if(challenge&&challenge.finished)panel.append(h("div","actions",link("查看上一轮结果","#run","linkbtn")));
+}
+
+
+function current(){return session.ids[session.at]}
+function moveTo(i,scroll=true){
+ if(i<0||i>=session.ids.length)return;
+ session.at=i;session.finished=false;stash();
+ if(collection!=="challenge")history.replaceState(null,"","#paper/"+collection+"/"+db[current()].n);
+ renderQuestion();if(scroll)topPage();
+}
+function related(q){
+ const row=h("div","study");
+ for(const i of q.t){
+  const t=topics[i],a=link((q.partial===i?"相关原文 · ":"")+t.name,"index.html#topic-"+i);
+  a.append(h("span","stars","★".repeat(t.rank)));a.title="查看教材原文 · "+t.rank+" 星";
+  row.append(a);
+ }
+ return row;
+}
+function paintResult(panel,q,id,r){
+ const response=h("section","response");response.setAttribute("role","status");
+ const written=q.k==="short"||q.k==="fill";
+ if(!written){
+  const out=h("div","output");
+  if(r.status==="correct"||r.status==="wrong")out.append(h("b",success(r)?"good":"bad",success(r)?"回答正确":"回答有误"));
+  else if(r.status==="debate")out.append(h("b","","有争议 · 不计正误"));
+  if(r.sel)out.append(h("span","","你的答案　"+r.sel));
+  out.append(h("strong","good",answerLabel(id)+"　"+q.a));response.append(out);
+ }else{
+  response.append(h("h3","",answerLabel(id)),refBlock(q));
+  const self=h("div","actions",h("span","small",r.status==="review"?"对照自评":markNames[r.status]));
+  for(const [state,name] of [["pass","已掌握"],["again","待复习"]]){
+   const b=action(name,()=>{mark(id,state);renderQuestion();stage.querySelector(".pager")?.scrollIntoView({block:"nearest"})},r.status===state?"primary":"");
+   b.setAttribute("aria-pressed",String(state===r.status));self.append(b);
+  }
+  response.append(self);
+ }
+ if(q.note)response.append(h("p","remark",q.note));
+ if(q.t.length)response.append(h("h3","keysec","关联考点"),related(q));
+ const tools=h("div","line");
+ tools.append(action("重答本题",()=>{delete session.records[id];stash();renderQuestion();topPage()},"plain"));
+ if(q.k==="short")tools.append(link("主观题技巧","#guide"));
+ response.append(tools);panel.append(response);
+}
+function exercise(id,q){
+ const r=session.records[id]??={sel:"",text:""},shown=isShown(r),number=session.at+1;
+ const mode=collection==="challenge",paper=source(id);
+ const left=h("div","line",h("span","tag",q.sec+"题"),h("strong","",mode?"第 "+number+" 题":(paper==="s19"?"原卷 "+q.label:"第 "+q.label+" 题")));
+ if(q.pts)left.append(h("span","muted",q.pts+" 分"));
+ const panel=h("article","card question",h("div","bar",left,h("span","amount",number+" / "+session.ids.length)));
+ if(mode&&papers[paper])panel.append(h("p","muted",papers[paper].name+" · "+numberTag(id)));
+ else if(mode&&bankSet.has(id))panel.append(h("p","source","题库 "+q.sec+" "+q.n));
+ const prompt=h("p","prompt"+(q.q.length>125?" reading":""),q.q);panel.append(prompt);
+ const actions=h("div","actions");
+ function reveal(status){
+  mark(id,status);renderQuestion();
+  const el=stage.querySelector(".response");if(el)el.scrollIntoView({block:el.getBoundingClientRect().height>innerHeight*.7?"start":"nearest"});
+ }
+ if(q.o.length){
+  const group=h("div","choices"),mult=q.k==="multi",judge=q.k==="judge";
+  group.setAttribute("role","group");group.setAttribute("aria-label",q.sec+"题选项");
+  const submit=action("提交答案",()=>{if(r.sel)reveal(disputed.has(id)?"debate":grade(q,r.sel)?"correct":"wrong")},"primary");
+  const options=[];
+  function update(){
+   options.forEach(([b,v])=>b.setAttribute("aria-pressed",String(r.sel.includes(v))));
+   submit.disabled=!r.sel;
+  }
+  q.o.forEach((s,i)=>{
+   const v=judge?s:letters[i],b=btn("",()=>{
+    if(shown)return;
+    if(mult)r.sel=r.sel.includes(v)?r.sel.replace(v,""):[...r.sel,v].sort().join("");
+    else r.sel=v;
+    update();stash();
+   },"option"+(mult?" multi":""));
+   b.append(h("i","",letters[i]),h("span","",s));
+   b.disabled=shown;
+   if(shown&&!disputed.has(id)){
+    const right=q.a.includes(v),picked=r.sel.includes(v);
+    if(right||picked){b.classList.add(right?"correct":"incorrect");b.append(h("b","",right?"✓":"×"))}
+   }
+   options.push([b,v]);group.append(b);
+  });update();
+  panel.append(group);
+  if(!shown){
+   actions.append(submit,action("查看答案",()=>reveal("view"),"plain"));
+   if(mult)actions.append(h("span","muted","多选、少选、错选均不得分"));
+  }
+ }else{
+  const entry=h("textarea");entry.value=r.text;entry.readOnly=shown;
+  entry.placeholder=q.k==="fill"?"填写答案":"分点写下答案，展开参考答案后自评";
+  entry.setAttribute("aria-label","我的答案");
+  entry.oninput=()=>{r.text=entry.value;stash()};
+  if(!shown||r.text)panel.append(entry);
+  if(!shown)actions.append(action("对照参考答案",()=>reveal("review"),"primary"));
+ }
+ if(!shown)panel.append(actions);else paintResult(panel,q,id,r);
+ const back=action("上一题",()=>moveTo(session.at-1));back.disabled=session.at===0;
+ const last=session.at===session.ids.length-1;
+ const next=action(last?"查看结果":"下一题",()=>last?finish():moveTo(session.at+1),shown?"primary":"");
+ const pager=h("div","pager",back);
+ if(!last&&shown){
+  const i=session.ids.findIndex(k=>!isDone(session.records[k])&&k!==id);
+  if(i===-1&&isDone(r))pager.append(action("查看结果",finish,"plain"));
+ }
+ pager.append(next);panel.append(pager);return panel;
+}
+function numberButton(id,i,label){
+ const r=session.records[id],cl=success(r)?"done":isMiss(r)?"miss":isShown(r)?"seen":"";
+ const b=btn(label,()=>moveTo(i),cl);
+ if(i===session.at&&!session.finished)b.setAttribute("aria-current","step");
+ b.title=numberTag(id)+" · "+(markNames[r?.status]||"未完成");
+ b.setAttribute("aria-label",label+"，"+b.title);return b;
+}
+function side(){
+ const r=stats(session),mode=collection==="challenge",a=h("aside","card"),
+ progress=h("progress");progress.max=session.ids.length;progress.value=r.done;progress.setAttribute("aria-label","完成进度");
+ const title=mode?"挑战进度":"答题卡";
+ a.append(h("div","bar",h("h2","",title),h("span","muted","已完成 "+r.done+" / "+session.ids.length)),progress);
+ const det=h("details","sheet",h("summary","","选择题号"));det.open=!narrow.matches;
+ const sectionsByType=mode?new Map([["",session.ids]]):sections(session.ids);
+ let i=0;
+ for(const [title,ids] of sectionsByType){
+  const grid=h("div","numbers");
+  for(const id of ids){const q=db[id];grid.append(numberButton(id,i,mode?String(i+1):q.label.replace(/^.·/,"")));i++}
+  det.append(h("div","navgroup",title?h("h3","",title+"题"):null,grid));
+ }
+ const tools=h("div","sidefoot",action("查看结果",finish));
+ if(!mode)tools.append(action("重做本卷",()=>{
+  if(!window.confirm("要清除这套卷的答题进度吗？已收录的错题会保留。"))return;
+  session=blank(papers[collection].ids,papers[collection].name);moveTo(0);
+ }));
+ else tools.append(link("题型设置","#challenge","linkbtn"));
+ det.append(tools);a.append(det);
+ if(!mode&&collection==="s22")a.append(h("p","remark","本卷答案依据教材整理，仅供核对。"));
+ return a;
+}
+function renderQuestion(){
+ const id=current();stage.replaceChildren();
+ if(collection==="challenge"){
+  stage.append(h("div","paperhead",h("h2","",session.title),h("div","tools",link("返回题库","#challenge"),action("查看结果",finish))));
+ }else paperNav(collection,"paper");
+ stage.append(h("div","grid",exercise(id,db[id]),side()));
+ const currentBtn=stage.querySelector('.numbers [aria-current]');
+ if(!narrow.matches&&currentBtn){
+  const aside=stage.querySelector("aside");const b=currentBtn.getBoundingClientRect(),a=aside.getBoundingClientRect();
+  if(b.bottom>a.bottom-12)aside.scrollTop+=b.bottom-a.bottom+55;
+ }
+}
+function finish(){
+ session.finished=true;stash();
+ if(collection!=="challenge")history.replaceState(null,"","#result/"+collection);
+ renderResults();topPage();
+}
+function renderResults(){
+ const s=stats(session),mode=collection==="challenge",n=s.right+s.bad;
+ const title=h("h2","",session.title);
+ const el=h("article","card setup summary",title,
+ h("p","",n?"客观题答对 "+s.right+" / "+n+"　正确率 "+Math.round(s.right/n*100)+"%":"尚无已判分的客观题"));
+ if(s.pass+s.again+s.review)el.append(h("p","","自评已掌握 "+s.pass+" 题，待复习 "+s.again+" 题，未自评 "+s.review+" 题。"));
+ if(s.debate+s.view)el.append(h("p","muted","仅查看答案 "+s.view+" 题，有争议 "+s.debate+" 题，均未计入正确率。"));
+ const todo=session.ids.filter(k=>!isDone(session.records[k]));
+ const bar=h("div","actions");
+ if(todo.length)bar.append(action("继续未完成的 "+todo.length+" 题",()=>moveTo(session.ids.indexOf(todo[0])),"primary"));
+ if(s.miss.length)bar.append(action("重练本轮错题 "+s.miss.length,()=>newSet(shuffle(s.miss),"本轮错题","mistakes"),todo.length?"":"primary"));
+ if(!mode)bar.append(link("整卷答案","#answers/"+collection,"linkbtn"));
+ bar.append(link(mode?"再来一轮":"进入答题挑战","#challenge","linkbtn"));el.append(bar);
+ const groups=[["答错或待复习",s.miss],["尚未完成",todo],["已答对或已掌握",session.ids.filter(k=>success(session.records[k]))],["有争议",session.ids.filter(k=>session.records[k]?.status==="debate")]];
+ for(const [title,ids] of groups)if(ids.length){
+  el.append(h("h3","keysec",title));const nums=h("div","numbers");if(!mode&&collection==="s22")nums.style.gridTemplateColumns="repeat(auto-fill,minmax(105px,1fr))";
+  for(const k of ids){const i=session.ids.indexOf(k);nums.append(numberButton(k,i,mode?String(i+1):collection==="s22"?numberTag(k):db[k].label))}
+  el.append(nums);
+ }
+ stage.replaceChildren(el);
+}
+function route(){
+ const [section,k,n]=location.hash.slice(1).split("/");
+ screen=section==="guide"?"guide":section==="challenge"||section==="run"?"challenge":"paper";
+ for(const t of ["challenge","paper","guide"]){
+  const nav=$("tab-"+t);
+  if(t===screen)nav.setAttribute("aria-current","page");else nav.removeAttribute("aria-current");
+ }
+ stage.replaceChildren();stage.hidden=screen==="guide";$("guide").hidden=screen!=="guide";
+ if(screen==="paper"){
+  const p=validPaper(k)?k:read("last","s24");collection=validPaper(p)?p:"s24";
+  const pp=papers[collection];save("last",collection);
+  if(section==="answers")paperKeys(collection);
+  else{
+   session=read(collection,null);
+   if(!safeSession(session)||session.ids.join(",")!==pp.ids.join(","))session=blank(pp.ids,pp.name);
+   if(/^\d+$/.test(n)&&pp.ids[Number(n)-1])session.at=Number(n)-1;
+   session.finished=section==="result";stash();if(session.finished)renderResults();else renderQuestion();
+  }
+ }else if(screen==="challenge"){
+  collection="challenge";
+  if(section==="run"&&challenge){session=challenge;if(session.finished)renderResults();else renderQuestion()}
+  else setup();
+ }
+ topPage();
+}
+narrow.addEventListener("change",()=>{const el=stage.querySelector(".sheet");if(el)el.open=!narrow.matches});
+window.addEventListener("hashchange",route);
+window.addEventListener("pageshow",e=>{if(e.persisted){wrong=read("wrong",wrong);challenge=read("challenge",challenge);route()}});
+route();
+
+</script></body></html>
