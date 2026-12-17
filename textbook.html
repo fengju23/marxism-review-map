@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教材原版 PDF · 马原复习</title>
+<style>
+:root{color-scheme:light;--green:#245c49;--ink:#1b2922;--soft:#edf3ed;--outline:#d6dfd7;--mute:#55675c;--paper:#fafbf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[role=button]:focus-visible{outline:3px solid #ae7028;outline-offset:3px}button{border:0;background:none}
+.top,main{width:min(1520px,100%);margin:auto;padding:0 clamp(18px,4vw,68px)}.top{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--outline);font-weight:650}.brand{display:flex;align-items:center;gap:10px}.brand svg{color:var(--green)}.edition{color:var(--mute);font-weight:450;font-size:.94rem}
+.sections{display:flex;align-items:center;gap:clamp(11px,2.5vw,32px);height:100%}
+.sections a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;position:relative;height:100%;white-space:nowrap;font-size:1rem}
+.sections a:hover,.sections a[aria-current]{color:var(--green)}
+.sections a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--green);border-radius:4px 4px 0 0}
+.sections a:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae7028;outline-offset:3px}
+@media(max-width:600px){.sections a{font-size:.9rem}.brand{font-size:.94rem;gap:6px}.brand svg{width:21px}}
+@media(max-width:350px){.brand svg{display:none}}
+
+.sections a{letter-spacing:.015em}
+@media(max-width:550px){.top{height:54px;gap:16px;padding-inline:15px}.sections{flex:1;gap:7px;justify-content:space-between}.top .brand{font-size:0;gap:0}.brand svg{width:23px;height:23px}.sections a{font-size:.9rem}}
+@media(max-width:370px){.top .brand{display:none}.top{padding-inline:12px}.sections a{font-size:.86rem}}
+a.ref{display:inline-flex;align-items:center;gap:5px;color:#27664b;margin:6px 0 0;text-decoration:underline;text-decoration-color:#b6cbbc;text-underline-offset:4px}
+a.ref::after{content:"↗";font-size:.9em}a.ref:hover{text-decoration-color:currentColor}
+#index-title{scroll-margin-top:22px}
+[hidden]{display:none!important}main.reader{display:flex;flex-direction:column;height:calc(100dvh - 62px);min-height:560px;padding-bottom:18px}
+h1,p{margin:0}h1{font:700 clamp(1.5rem,2.7vw,2rem)/1.35 "Noto Serif CJK SC","Songti SC",SimSun,serif}
+h1 span{font:500 .95rem/1.5 system-ui,"Microsoft YaHei",sans-serif;color:var(--mute);white-space:nowrap;margin-left:10px}
+.line,.links,.tools,#jump,#fallback{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.line,.tools{justify-content:space-between}.line{margin:22px 0 16px}.tools{margin-bottom:15px;gap:11px 18px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+select,input,#jump button,.download,#retry{font:inherit;line-height:1.5;padding:7px 13px;border:1px solid #becebf;border-radius:8px;color:var(--green);background:#fff}
+select,#jump button,.download,#retry{cursor:pointer;font-weight:600}
+select{max-width:100%;text-overflow:ellipsis}input{width:82px;text-align:center;font-variant-numeric:tabular-nums;padding-inline:5px}
+input:focus-visible,select:focus-visible{outline:3px solid #ae7028;outline-offset:2px}
+#jump{gap:8px;font-size:.96rem}#jump button{margin-left:7px}#jump button:hover,#retry:hover{background:var(--soft)}
+.download{background:var(--green);border-color:var(--green);color:white}.download:hover{text-decoration:none;background:#1c493b}
+.viewer{position:relative;display:grid;place-items:center;background:#edf2ec;border-radius:12px;overflow:hidden;border:1px solid var(--outline);flex:1;min-height:300px}
+#loading{display:grid;gap:18px;justify-items:center;text-align:center;color:var(--green);padding:15px}
+#bar{accent-color:var(--green);width:min(300px,65vw);height:8px}#fallback{justify-content:center}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:white}
+@media(max-width:850px){.tools{gap:12px}select{font-size:.93rem}.links{gap:15px;font-size:.94rem}}
+@media(max-width:725px){.line{align-items:baseline;margin:15px 0}.tools{justify-content:space-between}#section{width:100%;font-size:.95rem;min-width:0}#jump{width:100%;justify-content:flex-start}#jump button{margin-left:auto}main.reader{padding-inline:14px;padding-bottom:10px}h1 span{font-size:.88rem;margin-left:5px}.line .links{width:100%;justify-content:space-between}.line .links:empty{display:none}}
+@media(max-width:550px){main.reader{height:calc(100dvh - 54px)}h1{font-size:1.32rem}.download,#jump button{padding:7px 12px}}
+</style></head>
+<body><header class="top"><div class="brand"><svg width="25" height="25" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M3 5c4.1-.8 7 .1 10 2.2C16 5.1 18.9 4.2 23 5v15c-4-.6-7.1.2-10 2.1C10 20.2 7 19.4 3 20zM13 7.3v14.3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>马原复习</div><nav class="sections" aria-label="主导航"><a href="index.html">复习图谱</a><a href="exam.html">考试专题</a><a href="textbook.html" aria-current="page">教材 PDF</a><a href="about.html">使用说明</a></nav></header>
+<main class="reader">
+<div class="line">
+<h1>马克思主义基本原理 <span>2023 年版</span></h1>
+<div class="links">
+<a id="outside" target="_blank" rel="noopener" hidden>单独打开 ↗</a>
+<a class="download" id="save-pdf" download="马克思主义基本原理（2023年版）.pdf" hidden>下载原版 PDF</a>
+</div>
+</div>
+<div class="tools" aria-label="定位教材原文">
+<select id="section" aria-label="选择章节">
+<option value="1">封面</option><option value="6">目录</option><option value="10">导论</option>
+<option value="34">第一章　世界的物质性及发展规律</option>
+<option value="78">第二章　实践与认识及其发展规律</option>
+<option value="132">第三章　人类社会及其发展规律</option>
+<option value="191">第四章　资本主义的本质及规律</option>
+<option value="245">第五章　资本主义的发展及其趋势</option>
+<option value="287">第六章　社会主义的发展及其规律</option>
+<option value="332">第七章　共产主义崇高理想及其最终实现</option>
+<option value="360">后记</option>
+</select>
+<form id="jump">
+<label for="page">教材第</label>
+<input type="number" id="page" inputmode="numeric" placeholder="1" min="1" max="351" step="1" required>
+<span>页</span>
+<button type="submit">定位</button>
+</form>
+</div>
+<div class="viewer" id="viewer">
+<section id="loading" aria-live="polite">
+<p id="status">正在打开教材…</p>
+<progress id="bar" max="14912172" value="0" aria-label="教材加载进度"></progress>
+<div id="fallback" hidden>
+<button id="retry">重新加载</button>
+<a href="https://github.com/AkexStar/Marxism-Books/blob/5d9e274f30bfba7de7cc421ec457e310f17efb01/%E9%A9%AC%E5%85%8B%E6%80%9D%E4%B8%BB%E4%B9%89%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89-%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%87%BA%E7%89%88%E7%A4%BE.pdf" target="_blank" rel="noopener noreferrer">打开 GitHub 原文件 ↗</a>
+</div>
+</section>
+</div>
+<noscript><a href="https://github.com/AkexStar/Marxism-Books/blob/5d9e274f30bfba7de7cc421ec457e310f17efb01/%E9%A9%AC%E5%85%8B%E6%80%9D%E4%B8%BB%E4%B9%89%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89-%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%87%BA%E7%89%88%E7%A4%BE.pdf">打开《马克思主义基本原理》（2023 年版）原文件</a></noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const total=14912172,checksum="6738756d26d80dda332af6ed45eff4dd568b7eea147ae4f6a71227dd774c2142";
+const mirror="https://raw.githubusercontent.com/AkexStar/Marxism-Books/5d9e274f30bfba7de7cc421ec457e310f17efb01/%E9%A9%AC%E5%85%8B%E6%80%9D%E4%B8%BB%E4%B9%89%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86%EF%BC%882023%E5%B9%B4%E7%89%88%EF%BC%89-%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E5%87%BA%E7%89%88%E7%A4%BE.pdf";
+const parts=[["textbook/part-01.bin",1000000],["textbook/part-02.bin",1000000],["textbook/part-03-1.bin",250000],["textbook/part-03-2.bin",250000],["textbook/part-03-3.bin",250000],["textbook/part-03-4.bin",250000],["textbook/part-04.bin",1000000],["textbook/part-05.bin",1000000],["textbook/part-06.bin",1000000],["textbook/part-07-1.bin",250000],["textbook/part-07-2.bin",250000],["textbook/part-07-3.bin",250000],["textbook/part-07-4.bin",250000],["textbook/part-08-1.bin",250000],["textbook/part-08-2.bin",250000],["textbook/part-08-3.bin",250000],["textbook/part-08-4.bin",250000],["textbook/part-09-1.bin",250000],["textbook/part-09-2.bin",250000],["textbook/part-09-3.bin",250000],["textbook/part-09-4.bin",250000],["textbook/part-10-1.bin",250000],["textbook/part-10-2.bin",250000],["textbook/part-10-3.bin",250000],["textbook/part-10-4.bin",250000],["textbook/part-11-1.bin",250000],["textbook/part-11-2.bin",250000],["textbook/part-11-3.bin",250000],["textbook/part-11-4.bin",250000],["textbook/part-12-1.bin",250000],["textbook/part-12-2.bin",250000],["textbook/part-12-3.bin",250000],["textbook/part-12-4.bin",250000],["textbook/part-13-1.bin",250000],["textbook/part-13-2.bin",250000],["textbook/part-13-3.bin",250000],["textbook/part-13-4.bin",250000],["textbook/part-14.bin",1000000],["textbook/part-15.bin",912172]];
+let pdf="",frame=null;
+const sections=Array.from($("section").options,x=>Number(x.value));
+function destination(){
+ if(location.hash==="#contents")return 6;
+ const printed=Number(location.hash.match(/^#page=(\d{1,3})$/)?.[1]);
+ return printed>=1&&printed<=351?printed+9:1;
+}
+function locate(){
+ const filePage=destination(),page=filePage-9;
+ $("section").value=String(sections.filter(n=>n<=filePage).pop()||1);
+ $("page").value=page>0?String(page):"";
+ if(!pdf)return;
+ const url=pdf+"#page="+filePage;
+ $("outside").href=url;$("outside").hidden=false;
+ $("save-pdf").href=pdf;$("save-pdf").hidden=false;
+ if(navigator.pdfViewerEnabled===false){
+  $("status").textContent="当前浏览器无法内嵌显示教材，请单独打开或下载 PDF。"+(page>0?"教材第 "+page+" 页对应 PDF 第 "+filePage+" 页。":"");
+  $("bar").hidden=true;return;
+ }
+ const next=document.createElement("iframe");
+ next.title="马克思主义基本原理（2023 年版）"+(page>0?" · 教材第 "+page+" 页":"");
+ next.src=url;
+ if(frame)frame.remove();
+ frame=next;$("loading").hidden=true;$("viewer").append(frame);
+}
+function selectPage(hash){
+ if(location.hash===hash)locate();
+ else location.hash=hash;
+}
+$("section").onchange=()=>{
+ const p=Number($("section").value);
+ selectPage(p===1?"#cover":p===6?"#contents":"#page="+(p-9));
+};
+$("jump").onsubmit=e=>{e.preventDefault();const n=Number($("page").value);if(Number.isInteger(n)&&n>=1&&n<=351)selectPage("#page="+n)};
+window.addEventListener("hashchange",locate);
+async function bytes(url,expected,wait,signal,refresh=false){
+ const controller=new AbortController(),cut=()=>controller.abort(),timeout=setTimeout(cut,wait);
+ signal.addEventListener("abort",cut,{once:true});
+ try{
+  const res=await fetch(url,{cache:refresh?"reload":"default",signal:controller.signal,referrerPolicy:"no-referrer",credentials:"omit"});
+  if(!res.ok)throw Error("fetch");
+  const b=await res.arrayBuffer();
+  if(b.byteLength!==expected)throw Error("size");
+  return b;
+ }finally{clearTimeout(timeout);signal.removeEventListener("abort",cut)}
+}
+async function verified(raw){
+ const f=new Blob(raw,{type:"application/pdf"});
+ if(f.size!==total)throw Error("size");
+ if(globalThis.crypto?.subtle){
+  const h=new Uint8Array(await crypto.subtle.digest("SHA-256",await f.arrayBuffer()));
+  if(Array.from(h,v=>v.toString(16).padStart(2,"0")).join("")!==checksum)throw Error("digest");
+ }
+ return f;
+}
+async function getLocal(force){
+ const abort=new AbortController(),data=Array(parts.length);let cursor=0;
+ async function worker(){
+  while(cursor<parts.length&&!abort.signal.aborted){
+   const i=cursor++,[url,size]=parts[i];
+   try{data[i]=await bytes(url,size,25000,abort.signal,force)}
+   catch(e){if(abort.signal.aborted)throw e;data[i]=await bytes(url,size,30000,abort.signal,true)}
+   $("bar").value+=data[i].byteLength;
+  }
+ }
+ try{await Promise.all(Array.from({length:Math.min(5,parts.length)},worker));return await verified(data)}
+ finally{abort.abort()}
+}
+async function cachedFile(){
+ if(!globalThis.caches)return null;
+ try{
+  const cache=await caches.open("hhu-marxism-textbook-2023");
+  const copy=await cache.match("./textbook.html?sha="+checksum);
+  if(copy)return await verified([await copy.arrayBuffer()]);
+ }catch{}
+ return null;
+}
+async function keepFile(file){
+ if(!globalThis.caches)return;
+ try{
+  const cache=await caches.open("hhu-marxism-textbook-2023");
+  await cache.put("./textbook.html?sha="+checksum,new Response(file,{headers:{"Content-Type":"application/pdf"}}));
+ }catch{}
+}
+async function load(force=false){
+ $("status").textContent="正在打开教材…";$("bar").hidden=false;$("bar").value=0;$("fallback").hidden=true;
+ try{
+  let file=force?null:await cachedFile();
+  if(!file){
+  try{file=await getLocal(force)}
+  catch{
+   $("status").textContent="正在从原文件载入教材…";$("bar").removeAttribute("value");
+   file=await verified([await bytes(mirror,total,65000,new AbortController().signal,force)]);
+  }
+  keepFile(file);
+  }
+  pdf=URL.createObjectURL(file);locate();
+ }catch(e){
+  $("bar").hidden=true;$("status").textContent="教材暂时无法加载。";$("fallback").hidden=false;
+ }
+}
+$("retry").onclick=()=>load(true);
+locate();load();
+
+
+</script>
+</body></html>
